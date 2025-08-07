@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f9f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .profile-container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      color: #084c4c;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .save-btn {
+      background: #16845b;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .save-btn:hover {
+      background: #0f4c4c;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 15px;
+      text-decoration: none;
+      color: #16845b;
+      font-weight: bold;
+    }
+
+    .image-preview {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-container">
+    <h2>User Profile</h2>
+
+    <img id="preview" class="image-preview" src="" alt="Profile Picture" style="display:none;">
+    <input type="file" id="profilePic" accept="image/*">
+
+    <input type="text" id="username" placeholder="Username" />
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <textarea id="bio" placeholder="Short Bio"></textarea>
+    <input type="text" id="location" placeholder="Location" />
+    <select id="language">
+      <option value="">Preferred Language</option>
+      <option value="English">English</option>
+      <option value="Urdu">Urdu</option>
+      <option value="Arabic">Arabic</option>
+    </select>
+
+    <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+    <br>
+    <a href="index.html" class="back-btn">← Back to Home</a>
+  </div>
+
+  <script>
+    const preview = document.getElementById('preview');
+    const fileInput = document.getElementById('profilePic');
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          preview.src = reader.result;
+          preview.style.display = 'block';
+          localStorage.setItem('profilePic', reader.result);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function saveProfile() {
+      localStorage.setItem('username', document.getElementById('username').value);
+      localStorage.setItem('email', document.getElementById('email').value);
+      localStorage.setItem('password', document.getElementById('password').value);
+      localStorage.setItem('bio', document.getElementById('bio').value);
+      localStorage.setItem('location', document.getElementById('location').value);
+      localStorage.setItem('language', document.getElementById('language').value);
+      alert('Profile saved!');
+    }
+
+    window.onload = () => {
+      document.getElementById('username').value = localStorage.getItem('username') || '';
+      document.getElementById('email').value = localStorage.getItem('email') || '';
+      document.getElementById('password').value = localStorage.getItem('password') || '';
+      document.getElementById('bio').value = localStorage.getItem('bio') || '';
+      document.getElementById('location').value = localStorage.getItem('location') || '';
+      document.getElementById('language').value = localStorage.getItem('language') || '';
+      const savedPic = localStorage.getItem('profilePic');
+      if (savedPic) {
+        preview.src = savedPic;
+        preview.style.display = 'block';
+      }
+    };
+  </script>
+</body>
+</html>

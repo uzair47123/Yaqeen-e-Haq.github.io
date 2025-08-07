@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f9f6;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .profile-box {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 600px;
+    }
+
+    .profile-box h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #0f4c4c;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #084c4c;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"], textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .save-btn {
+      width: 100%;
+      background: #16845b;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .save-btn:hover {
+      background: #0f4c4c;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #0f4c4c;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-box">
+    <h2>User Profile Settings</h2>
+    <form id="profileForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Change your password">
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Bio</label>
+        <textarea id="bio" placeholder="Write a short bio..." rows="4"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input type="text" id="location" placeholder="City, Country">
+      </div>
+
+      <div class="form-group">
+        <label for="language">Preferred Language</label>
+        <input type="text" id="language" placeholder="e.g., English, Urdu">
+      </div>
+
+      <button type="submit" class="save-btn">Save Changes</button>
+    </form>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+
+  <script>
+    const form = document.getElementById('profileForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const userProfile = {
+        username: document.getElementById('username').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        bio: document.getElementById('bio').value,
+        location: document.getElementById('location').value,
+        language: document.getElementById('language').value
+      };
+
+      localStorage.setItem('userProfile', JSON.stringify(userProfile));
+      alert('Profile updated successfully!');
+    });
+
+    // Load saved data
+    window.onload = function() {
+      const data = JSON.parse(localStorage.getItem('userProfile'));
+      if (data) {
+        document.getElementById('username').value = data.username;
+        document.getElementById('email').value = data.email;
+        document.getElementById('password').value = data.password;
+        document.getElementById('bio').value = data.bio;
+        document.getElementById('location').value = data.location;
+        document.getElementById('language').value = data.language;
+      }
+    };
+  </script>
+</body>
+</html>

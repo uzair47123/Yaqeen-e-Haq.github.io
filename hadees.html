@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hadith Collections</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fffefa;
+      padding: 40px 20px;
+      color: #055;
+    }
+
+    h2 {
+      text-align: center;
+      color: #86521d;
+      margin-bottom: 10px;
+    }
+
+    .search-container {
+      text-align: center;
+      margin: 20px auto 30px;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .search-container input {
+      padding: 10px 15px;
+      font-size: 16px;
+      width: 90%;
+      max-width: 400px;
+      border: 2px solid #b87e3e;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .hadith-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      max-width: 1200px;
+      margin: 0 auto;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    .btn.read-more {
+      background: linear-gradient(to right, #ff8c00, #d2691e);
+      color: white;
+      padding: 14px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      text-align: center;
+      transition: 0.3s;
+      display: block;
+    }
+
+    .btn.read-more:hover {
+      background: linear-gradient(to right, #b3541e, #ffb347);
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    
+  </style>
+</head>
+<body>
+  <section class="section alt">
+    <h2>Famous Hadith Collections</h2>
+    <div class="search-container">
+      <input type="text" id="search" placeholder="Search Hadith Collection..." onkeyup="filterHadith()">
+    </div>
+    <div class="hadith-grid" id="hadithGrid">
+      <a href="https://sunnah.com/bukhari" class="btn read-more" target="_blank" data-name="sahih bukhari">Sahih Bukhari</a>
+<a href="https://sunnah.com/muslim" class="btn read-more" target="_blank" data-name="sahih muslim">Sahih Muslim</a>
+<a href="https://sunnah.com/abudawud" class="btn read-more" target="_blank" data-name="sunan abu dawood">Sunan Abu Dawood</a>
+<a href="https://sunnah.com/tirmidhi" class="btn read-more" target="_blank" data-name="jami` at-tirmidhi">Jami` at-Tirmidhi</a>
+<a href="https://sunnah.com/nasai" class="btn read-more" target="_blank" data-name="sunan an-nasa'i">Sunan an-Nasa'i</a>
+<a href="https://sunnah.com/ibnmajah" class="btn read-more" target="_blank" data-name="sunan ibn majah">Sunan Ibn Majah</a>
+<a href="https://sunnah.com/urn/409108" class="btn read-more" target="_blank" data-name="muwatta malik">Muwatta Malik</a>
+<a href="https://sunnah.com/riyadussalihin" class="btn read-more" target="_blank" data-name="riyad as-salihin">Riyad as-Salihin</a>
+<a href="https://sunnah.com/nawawi40" class="btn read-more" target="_blank" data-name="forty hadith nawawi">Forty Hadith Nawawi</a>
+<a href="https://sunnah.com/urn/658350" class="btn read-more" target="_blank" data-name="bulugh al-maram">Bulugh al-Maram</a>
+    </div>
+    <!-- Back to Home Button -->
+<div class="back-home-wrapper">
+  <a href="index.html" class="back-home-btn">← Back to Home</a>
+</div>
+
+<style>
+  .back-home-wrapper {
+    text-align: center;
+    margin: 40px auto 20px;
+  }
+
+  .back-home-btn {
+    background: linear-gradient(to right, #16845b, #0f4c4c);
+    color: white;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    display: inline-block;
+  }
+
+  .back-home-btn:hover {
+    background: linear-gradient(to right, #0f4c4c, #16845b);
+    transform: translateY(-2px) scale(1.02);
+  }
+</style>
+
+
+  </section>
+
+  <script>
+    function filterHadith() {
+      const input = document.getElementById('search').value.toLowerCase();
+      const hadiths = document.querySelectorAll('#hadithGrid a');
+      hadiths.forEach(h => {
+        const text = h.textContent.toLowerCase();
+        const name = h.getAttribute('data-name');
+        const match = text.includes(input) || name.includes(input);
+        h.classList.toggle('hidden', !match);
+      });
+    }
+    
+  </script>
+</body>
+</html>
